@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль - Lifestyle Club</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light text-center py-5">
+
+  <h2>Профиль пользователя</h2>
+  <p id="userInfo" class="mt-3"></p>
+
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+const logged = localStorage.getItem("loggedIn");
+
+if (!user || logged !== "true") {
+  window.location.href = "login.html";  // 🔒 защита от прямого входа
+} else {
+document.getElementById("userInfo").innerHTML =
+    `Имя: ${user.name}<br>Email: ${user.email}`;
+}
+</script>
+<button id="logout" class="btn btn-outline-danger mt-3">Выйти из аккаунта</button>
+
+<script>
+document.getElementById("logout").addEventListener("click", () => {
+  localStorage.removeItem("loggedIn");
+  window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
